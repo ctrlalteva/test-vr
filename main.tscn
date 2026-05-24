@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://briyqmc7x434o"]
+
+[ext_resource type="Script" uid="uid://c2r6qxrgmasgv" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://bfrlpbsqg5lqr" path="res://addons/godot-xr-tools/objects/pickable.gd" id="3_1bvp3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
+size = Vector3(0.05, 1.8, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
+size = Vector3(0.05, 1.8, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lquwl"]
+size = Vector3(0.95, 0.05, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mycd"]
+size = Vector3(0.95, 0.05, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
+size = Vector3(0.15, 0.22, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+size = Vector3(0.15, 0.22, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
+size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 1
+background_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+ambient_light_energy = 0.3
+
+[node name="World" type="Node3D" unique_id=1835959211]
+script = ExtResource("1_ig7tw")
+
+[node name="Bookshelf" type="StaticBody3D" parent="." unique_id=290718206]
+transform = Transform3D(-0.10114313, 0, 0.9948719, 0, 1, 0, -0.9948719, 0, -0.10114313, 1.1755162, 0.9, -0.5175941)
+collision_mask = 4
+
+[node name="LeftSideMesh" type="MeshInstance3D" parent="Bookshelf" unique_id=387242162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.475, 0, 0)
+mesh = SubResource("BoxMesh_h2yge")
+
+[node name="LeftSideCollision" type="CollisionShape3D" parent="Bookshelf" unique_id=629184548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.475, 0, 0)
+shape = SubResource("BoxShape3D_1bvp3")
+
+[node name="RightSideMesh" type="MeshInstance3D" parent="Bookshelf" unique_id=1906396494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.475, 0, 0)
+mesh = SubResource("BoxMesh_h2yge")
+
+[node name="RightSideCollision" type="CollisionShape3D" parent="Bookshelf" unique_id=1494094821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.475, 0, 0)
+shape = SubResource("BoxShape3D_1bvp3")
+
+[node name="ShelfMesh" type="MeshInstance3D" parent="Bookshelf" unique_id=757474618]
+mesh = SubResource("BoxMesh_lquwl")
+
+[node name="ShelfCollision" type="CollisionShape3D" parent="Bookshelf" unique_id=312911868]
+shape = SubResource("BoxShape3D_7mycd")
+
+[node name="Book" type="RigidBody3D" parent="." unique_id=635143942]
+transform = Transform3D(-0.85443157, 0, -0.51956373, 0, 1, 0, 0.51956373, 0, -0.85443157, 1.1755162, 1.5, -0.5175941)
+collision_layer = 4
+collision_mask = 196615
+script = ExtResource("3_1bvp3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Book" unique_id=1346988761]
+mesh = SubResource("BoxMesh_1bvp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Book" unique_id=1336013922]
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=303485571]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=166916672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=1364063401]
+tracker = &"left_hand"
+pose = &"grip"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController" unique_id=1886403507]
+mesh = SubResource("BoxMesh_0xm2m")
+
+[node name="FunctionPickup" parent="XROrigin3D/LeftController" unique_id=1819497330 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=192372832]
+tracker = &"right_hand"
+pose = &"grip"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController" unique_id=1843651979]
+mesh = SubResource("BoxMesh_0xm2m")
+
+[node name="FunctionPickup" parent="XROrigin3D/RightController" unique_id=2074451676 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="DemoCube" type="MeshInstance3D" parent="." unique_id=1295246703]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 5, 1.5, -5)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=87816638]
+transform = Transform3D(-0.9560339, -0.20736341, 0.20736341, 0, 0.7071068, 0.7071068, -0.29325622, 0.676018, -0.676018, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1192819540]
+environment = SubResource("Environment_ig7tw")
